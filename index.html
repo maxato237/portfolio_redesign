@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Portfolio de Stella DETIO - Data Engineer, Data Scientist, Data Analyst et Chef de Projet IA" />
+  <meta name="author" content="Stella DETIO" />
+  <title>Stella DETIO — Data Engineer · Data Scientist · IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css" />
+  <style>
+    /* ══════════════════════════════════════════
+       THEME TOKENS
+    ══════════════════════════════════════════ */
+    :root { --gold:#c9a253; --gold-light:#e4be7a; --radius:16px; --t:.35s; }
+
+    [data-theme="dark"] {
+      --bg-deep:#06080f; --bg-card:#0d1018; --bg-nav:rgba(6,8,15,0.88);
+      --gold-dim:rgba(201,162,83,0.15); --text-main:#f0ece4;
+      --text-muted:#8a8b96; --text-sub:#bbb8b0;
+      --border:rgba(255,255,255,0.07); --shadow:0 20px 50px rgba(0,0,0,.45);
+      --particle-opacity:.5;
+    }
+    [data-theme="light"] {
+      --bg-deep:#f7f4ef; --bg-card:#ffffff; --bg-nav:rgba(247,244,239,0.92);
+      --gold-dim:rgba(201,162,83,0.1); --text-main:#16151a;
+      --text-muted:#6b6878; --text-sub:#4a4857;
+      --border:rgba(0,0,0,0.08); --shadow:0 12px 40px rgba(0,0,0,.1);
+      --particle-opacity:.2;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg-deep); color:var(--text-main);
+      overflow-x:hidden; cursor:none;
+      transition:background var(--t),color var(--t);
+    }
+
+    /* ── CURSOR ── */
+    #cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+    /* #cursor-follow{position:fixed;width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out,width .2s,height .2s;opacity:.5} */
+
+    /* ── PARTICLES ── */
+    #particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:var(--particle-opacity);transition:opacity var(--t)}
+
+    /* ════════════════════════════════
+       NAVBAR
+    ════════════════════════════════ */
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      padding:0 5%;height:72px;
+      display:flex;align-items:center;justify-content:space-between;
+      transition:background var(--t),backdrop-filter var(--t),border-color var(--t);
+    }
+    .nav.scrolled{background:var(--bg-nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);letter-spacing:.04em;text-decoration:none}
+    .nav-logo span{color:var(--text-main);transition:color var(--t)}
+    .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+    .nav-links a{color:var(--text-muted);text-decoration:none;font-size:.83rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:color .3s;position:relative}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .3s}
+    .nav-links a:hover{color:var(--text-main)}
+    .nav-links a:hover::after{width:100%}
+    .btn-nav{border:1px solid var(--gold)!important;padding:.48rem 1.3rem!important;border-radius:100px;color:var(--gold)!important;transition:background .3s,color .3s!important}
+    .btn-nav:hover{background:var(--gold)!important;color:var(--bg-deep)!important}
+    .btn-nav::after{display:none!important}
+
+    /* ── RIGHT CONTROLS ── */
+    .nav-right{display:flex;align-items:center;gap:.7rem}
+
+    /* Language pill */
+    .lang-toggle{
+      display:flex;align-items:center;
+      background:var(--bg-card);
+      border:1px solid var(--border);
+      border-radius:100px;padding:3px;gap:2px;
+      transition:background var(--t),border-color var(--t);
+    }
+    .lang-btn{
+      border:none;background:transparent;cursor:none;
+      padding:.3rem .75rem;border-radius:100px;
+      font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);
+      transition:background .25s,color .25s;
+    }
+    .lang-btn.active{background:var(--gold);color:#0d0d0d}
+
+    /* Theme toggle */
+    .theme-btn{
+      width:38px;height:38px;border-radius:50%;
+      border:1px solid var(--border);background:var(--bg-card);
+      display:flex;align-items:center;justify-content:center;
+      cursor:none;font-size:1rem;
+      transition:border-color .3s,color .3s,background var(--t),transform .25s;
+      position:relative;overflow:hidden;
+    }
+    .theme-btn:hover{border-color:var(--gold);color:var(--gold);transform:rotate(20deg)}
+    .icon-sun,.icon-moon{position:absolute;transition:opacity .3s,transform .3s}
+    [data-theme="dark"]  .icon-sun {opacity:1;transform:rotate(0);color:var(--gold)}
+    [data-theme="dark"]  .icon-moon{opacity:0;transform:rotate(90deg)}
+    [data-theme="light"] .icon-sun {opacity:0;transform:rotate(-90deg)}
+    [data-theme="light"] .icon-moon{opacity:1;transform:rotate(0);color:var(--gold)}
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:0 5%;overflow:hidden;z-index:1}
+    .hero::before{content:'';position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(201,162,83,.18) 0%,transparent 70%);pointer-events:none}
+    .hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(74,144,217,.1) 0%,transparent 70%);pointer-events:none}
+    .hero-inner{width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-top:100px}
+    .hero-text{z-index:2}
+
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.45rem 1.1rem;border:1px solid var(--gold-dim);background:var(--gold-dim);
+      border-radius:100px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+      margin-bottom:2rem;opacity:0;animation:fadeSlideUp .8s .2s forwards;
+      transition:background var(--t),border-color var(--t);
+    }
+    .hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 1.8s infinite}
+    .hero-greeting{font-size:.95rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;opacity:0;animation:fadeSlideUp .8s .4s forwards;transition:color var(--t)}
+    .hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,6vw,5.5rem);font-weight:300;line-height:1;color:var(--text-main);margin-bottom:1.2rem;opacity:0;animation:fadeSlideUp .8s .55s forwards;transition:color var(--t)}
+    .hero-name em{font-style:italic;color:var(--gold)}
+    .hero-roles{font-size:1rem;color:var(--text-muted);line-height:1.9;margin-bottom:2.2rem;opacity:0;animation:fadeSlideUp .8s .7s forwards;transition:color var(--t)}
+    .hero-roles .role{display:block;border-left:2px solid var(--gold);padding-left:.7rem;margin-bottom:.2rem}
+    .hero-desc{font-size:.95rem;color:var(--text-sub);line-height:1.8;max-width:420px;margin-bottom:2.5rem;opacity:0;animation:fadeSlideUp .8s .85s forwards;transition:color var(--t)}
+    .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;opacity:0;animation:fadeSlideUp .8s 1s forwards}
+    .hero-socials{display:flex;gap:1.2rem;opacity:0;animation:fadeSlideUp .8s 1.15s forwards}
+
+    /* Buttons */
+    .btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold);color:#06080f;border:none;padding:.9rem 2rem;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:none;text-decoration:none;transition:transform .2s,box-shadow .3s,background .3s}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 35px rgba(201,162,83,.35)}
+    .btn-secondary{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--text-main);border:1px solid var(--border);padding:.9rem 2rem;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:none;text-decoration:none;transition:border-color .3s,background .3s,transform .2s,color var(--t)}
+    .btn-secondary:hover{border-color:var(--gold);background:var(--gold-dim);transform:translateY(-2px)}
+    .social-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--border);border-radius:50%;color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:border-color .3s,color .3s,transform .2s}
+    .social-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+    /* Photo */
+    .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;z-index:2;opacity:0;animation:fadeSlideLeft .9s .5s forwards}
+    .photo-wrapper{position:relative;width:min(420px,90%)}
+    .photo-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,162,83,.2);animation:rotateSlow 18s linear infinite}
+    .photo-ring::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:8px;height:8px;background:var(--gold);border-radius:50%}
+    .photo-ring-outer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:122%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(201,162,83,.1);animation:rotateSlow 30s linear infinite reverse}
+    .photo-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82%;aspect-ratio:1;background:radial-gradient(circle,rgba(201,162,83,.25) 0%,transparent 70%);border-radius:50%;filter:blur(30px)}
+    .photo-frame{position:relative;z-index:2;border-radius:45% 55% 60% 40%/50% 45% 55% 50%;overflow:hidden;aspect-ratio:.82;box-shadow:0 0 0 1px rgba(201,162,83,.25),0 30px 80px rgba(0,0,0,.5);animation:morphShape 8s ease-in-out infinite alternate}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(15%) contrast(1.05);transition:filter .3s}
+    .photo-wrapper:hover .photo-frame img{filter:grayscale(0%) contrast(1.08)}
+    .photo-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,var(--bg-deep) 0%,transparent 35%),linear-gradient(to bottom,transparent 55%,var(--bg-deep) 100%);pointer-events:none;transition:background var(--t)}
+    .stat-chip{position:absolute;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:.7rem 1.1rem;backdrop-filter:blur(12px);z-index:3;white-space:nowrap;transition:background var(--t),border-color var(--t)}
+    .stat-chip .num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--gold);line-height:1}
+    .stat-chip .lbl{font-size:.72rem;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;transition:color var(--t)}
+    .chip-1{bottom:22%;left:-8%;animation:floatA 4s ease-in-out infinite}
+    .chip-2{top:12%;right:-10%;animation:floatB 5s ease-in-out infinite}
+    .chip-3{bottom:5%;right:5%;animation:floatA 6s ease-in-out infinite}
+
+    /* ════════════════════════════════
+       STATS BAND
+    ════════════════════════════════ */
+    .stats-band{position:relative;z-index:2;display:flex;justify-content:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-card);transition:background var(--t),border-color var(--t)}
+    .stat-item{flex:1;max-width:220px;padding:2rem 2.5rem;text-align:center;border-right:1px solid var(--border);transition:background .3s,border-color var(--t)}
+    .stat-item:last-child{border-right:none}
+    .stat-item:hover{background:var(--gold-dim)}
+    .stat-item .big{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--gold);line-height:1}
+    .stat-item .tiny{font-size:.78rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.4rem;transition:color var(--t)}
+
+    /* ════════════════════════════════
+       SECTIONS
+    ════════════════════════════════ */
+    .section{position:relative;z-index:2;padding:7rem 5%}
+    .section-label{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+    .section-label::before{content:'';width:30px;height:1px;background:var(--gold)}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.15;color:var(--text-main);margin-bottom:1.5rem;transition:color var(--t)}
+    .section-title em{font-style:italic;color:var(--gold)}
+    .section-desc{font-size:.95rem;color:var(--text-muted);line-height:1.85;max-width:560px;transition:color var(--t)}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 5%;transition:background var(--t)}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:center;margin-top:4rem}
+    .about-img-wrap{position:relative}
+    .about-img-wrap img{width:100%;border-radius:20px;filter:grayscale(20%)}
+    .about-img-wrap::before{content:'';position:absolute;inset:-12px;border-radius:26px;border:1px solid rgba(201,162,83,.2);pointer-events:none}
+    .about-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-dim);border:1px solid rgba(201,162,83,.25);padding:.4rem .9rem;border-radius:100px;font-size:.78rem;color:var(--gold);letter-spacing:.08em;margin-bottom:1.2rem;transition:background var(--t)}
+    .about-text p{color:var(--text-sub);line-height:1.9;font-size:.95rem;margin-bottom:1.2rem;transition:color var(--t)}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:4rem}
+    .service-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem 2rem;transition:transform .3s,border-color .3s,box-shadow .3s,background var(--t);position:relative;overflow:hidden;cursor:default}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+    .service-card:hover{transform:translateY(-6px);border-color:rgba(201,162,83,.2);box-shadow:var(--shadow)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{width:52px;height:52px;border-radius:14px;background:var(--gold-dim);border:1px solid rgba(201,162,83,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--gold);margin-bottom:1.5rem;transition:background var(--t)}
+    .service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;margin-bottom:.7rem;color:var(--text-main);transition:color var(--t)}
+    .service-card p{color:var(--text-muted);font-size:.88rem;line-height:1.7;transition:color var(--t)}
+
+    /* Skills */
+    .skills-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:4rem}
+    .skill-item{margin-bottom:1.8rem}
+    .skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+    .skill-name{font-size:.88rem;font-weight:500;color:var(--text-sub);letter-spacing:.04em;transition:color var(--t)}
+    .skill-pct{font-family:'DM Mono',monospace;font-size:.78rem;color:var(--gold)}
+    .skill-bar{height:3px;background:var(--border);border-radius:100px;overflow:hidden}
+    .skill-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:100px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+    .tech-cloud{margin-top:3rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:background var(--t),border-color var(--t)}
+    .tech-cloud h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:1.2rem}
+    .tech-tags{display:flex;flex-wrap:wrap;gap:.6rem}
+    .tech-tag{background:var(--border);border:1px solid var(--border);padding:.35rem .85rem;border-radius:100px;font-size:.78rem;color:var(--text-muted);font-family:'DM Mono',monospace;transition:border-color .2s,color .2s,background .2s}
+    .tech-tag:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+    .project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s,background var(--t);cursor:default}
+    .project-card::after{content:'';position:absolute;top:0;right:0;width:140px;height:140px;background:radial-gradient(circle at top right,rgba(201,162,83,.07),transparent);pointer-events:none}
+    .project-card:hover{transform:translateY(-5px);border-color:rgba(201,162,83,.2);box-shadow:var(--shadow)}
+    .project-lang{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text-muted);margin-bottom:1rem}
+    .lang-dot{width:8px;height:8px;border-radius:50%}
+    .project-card h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--text-main);margin-bottom:.7rem;line-height:1.3;transition:color var(--t)}
+    .project-card p{color:var(--text-muted);font-size:.85rem;line-height:1.7;flex:1;margin-bottom:1.5rem;transition:color var(--t)}
+    .project-meta{display:flex;align-items:center;justify-content:space-between;padding-top:1.2rem;border-top:1px solid var(--border);margin-top:auto;transition:border-color var(--t)}
+    .project-stats{display:flex;gap:1.1rem;font-size:.78rem;color:var(--text-muted);font-family:'DM Mono',monospace}
+    .project-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--gold);text-decoration:none;font-weight:500;letter-spacing:.04em;transition:gap .2s}
+    .project-link:hover{gap:.6rem}
+    .project-skeleton{background:linear-gradient(90deg,var(--bg-card) 25%,var(--border) 50%,var(--bg-card) 75%);background-size:400%;animation:shimmer 1.4s infinite;border-radius:var(--radius);height:200px;border:1px solid var(--border)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;margin-top:4rem}
+    .contact-info-list{display:flex;flex-direction:column;gap:1.5rem}
+    .contact-info-item{display:flex;gap:1.2rem;align-items:flex-start}
+    .info-icon{width:46px;height:46px;border-radius:12px;background:var(--gold-dim);border:1px solid rgba(201,162,83,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0;transition:background var(--t)}
+    .info-text h5{font-size:.82rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;transition:color var(--t)}
+    .info-text p,.info-text a{color:var(--text-sub);font-size:.92rem;text-decoration:none;transition:color .2s}
+    .info-text a:hover{color:var(--gold)}
+    .availability-box{background:var(--bg-card);border:1px solid rgba(201,162,83,.15);border-radius:var(--radius);padding:2rem;margin-top:2rem;transition:background var(--t)}
+    .avail-dot{display:inline-block;width:8px;height:8px;background:#4ade80;border-radius:50%;margin-right:.5rem;animation:pulse 2s infinite}
+    .availability-box h4{font-size:.88rem;color:var(--text-main);margin-bottom:.4rem;transition:color var(--t)}
+    .availability-box p{font-size:.82rem;color:var(--text-muted);transition:color var(--t)}
+    .contact-cta-box{background:linear-gradient(135deg,rgba(201,162,83,.08),rgba(201,162,83,.02));border:1px solid rgba(201,162,83,.15);border-radius:20px;padding:3rem 2.5rem;text-align:center}
+    .contact-cta-box h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:1rem;color:var(--text-main);transition:color var(--t)}
+    .contact-cta-box h3 em{font-style:italic;color:var(--gold)}
+    .contact-cta-box p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:2rem;transition:color var(--t)}
+    .contact-socials{display:flex;gap:.8rem;justify-content:center;margin-top:1.5rem}
+
+    /* Footer */
+    footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;transition:border-color var(--t)}
+    footer p{font-size:.82rem;color:var(--text-muted);transition:color var(--t)}
+    footer a{color:var(--gold);text-decoration:none}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* Keyframes */
+    @keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeSlideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes rotateSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+    @keyframes morphShape{0%{border-radius:45% 55% 60% 40%/50% 45% 55% 50%}50%{border-radius:55% 45% 45% 55%/55% 50% 50% 45%}100%{border-radius:40% 60% 55% 45%/48% 52% 48% 52%}}
+    @keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    @keyframes shimmer{0%{background-position:100%}100%{background-position:-100%}}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero-inner,.about-grid,.skills-wrapper,.contact-grid{grid-template-columns:1fr}
+      .hero-visual{margin-top:3rem}
+      .stat-chip,.nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-follow"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ══ NAV ══ -->
+  <nav class="nav" id="mainNav">
+    <a class="nav-logo" href="#home"><img style="width: 2em;" src="/assets/imgs/dsc.png" alt=""></a>
+    <ul class="nav-links">
+      <li><a href="#about"     data-i18n="nav.about">À propos</a></li>
+      <li><a href="#service"   data-i18n="nav.services">Services</a></li>
+      <li><a href="#skills"    data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="#portfolio" data-i18n="nav.projects">Projets</a></li>
+      <li><a class="btn-nav" href="#contact" data-i18n="nav.hire">M'engager</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnFR">FR</button>
+        <button class="lang-btn"        id="btnEN">EN</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <i class="ti-shine icon-sun"></i>
+        <i class="ti-night icon-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span data-i18n="hero.badge">Disponible pour de nouvelles missions</span></div>
+        <p class="hero-greeting" data-i18n="hero.greeting">Bonjour, je suis</p>
+        <h1 class="hero-name">Stella <em>DETIO</em></h1>
+        <div class="hero-roles">
+          <span class="role">Data Engineer</span>
+          <span class="role">Data Scientist</span>
+          <span class="role">Data Analyst</span>
+          <span class="role" data-i18n="hero.role4">Chef de Projet IA</span>
+        </div>
+        <p class="hero-desc" data-i18n="hero.desc">Je transforme vos données en décisions stratégiques — de l'architecture pipeline à l'implémentation de modèles IA, avec créativité technique et vision business.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">
+            <i class="ti-email"></i> <span data-i18n="nav.hire">M'engager</span>
+          </a>
+          <a href="CDI_Lu_SCSConsulting_19012026.pdf" download="CV_DETIO_Stella" class="btn-secondary">
+            <i class="ti-download"></i> <span data-i18n="hero.cta2">Télécharger CV</span>
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a class="social-link" href="https://www.linkedin.com/in/stella-chanelle-detio-ai" target="_blank"><i class="ti-linkedin"></i></a>
+          <a class="social-link" href="https://github.com/Detio1" target="_blank"><i class="ti-github"></i></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-wrapper">
+          <div class="photo-ring"></div>
+          <div class="photo-ring-outer"></div>
+          <div class="photo-glow"></div>
+          <div class="photo-frame"><img src="assets/imgs/me.jpeg" alt="Stella DETIO" /></div>
+          <div class="stat-chip chip-1"><div class="num">3+</div><div class="lbl" data-i18n="stat.exp">ans d'expérience</div></div>
+          <div class="stat-chip chip-2"><div class="num">04+</div><div class="lbl" data-i18n="stat.projects">Projets terminés</div></div>
+          <div class="stat-chip chip-3"><div class="num">03</div><div class="lbl" data-i18n="stat.clients">Clients satisfaits</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══ -->
+  <div class="stats-band reveal">
+    <div class="stat-item"><div class="big" data-count="3">0</div><div class="tiny" data-i18n="stat.clients">Clients satisfaits</div></div>
+    <div class="stat-item"><div class="big" data-count="4">0</div><div class="tiny" data-i18n="stat.projects">Projets terminés</div></div>
+    <div class="stat-item"><div class="big" data-count="3">0</div><div class="tiny" data-i18n="stat.exp">ans d'expérience</div></div>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="section">
+    <div class="reveal">
+      <div class="section-label" data-i18n="about.label">Mon histoire</div>
+      <h2 class="section-title" data-i18n="about.title">Transformer la donnée<br><em>en avantage stratégique</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-wrap reveal"><img src="assets/imgs/me.jpeg" alt="Stella DETIO" /></div>
+      <div class="about-text reveal">
+        <div class="about-tag"><i class="ti-star"></i> <span data-i18n="about.tag">Experte Data · Chef de Projet IA</span></div>
+        <p data-i18n="about.p1">Je ne me contente pas d'exécuter les missions, je conçois des solutions qui font décoller votre business. Avec 3 années d'expérience en ingénierie des données, science des données, analyse des données et management de projet IA, j'allie créativité technique et vision stratégique.</p>
+        <p data-i18n="about.p2">Mon objectif est simple : transformer vos idées complexes en résultats concrets et mesurables. Obsédée par la qualité et la satisfaction client, je suis prête à devenir votre partenaire de croissance dans vos projets data.</p>
+        <a href="CDI_Lu_SCSConsulting_19012026.pdf" download="CV_DETIO_Stella" class="btn-secondary" style="display:inline-flex;margin-top:1rem;">
+          <i class="ti-file"></i> <span data-i18n="hero.cta2">Télécharger mon CV</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ SERVICES ══ -->
+  <section id="service" class="section">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;" data-i18n="services.label">Ce que je propose</div>
+      <h2 class="section-title" data-i18n="services.title">Mes <em>Services</em></h2>
+      <p class="section-desc" style="margin:0 auto;" data-i18n="services.desc">Solutions data complètes, du conseil stratégique à l'implémentation technique.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="ti-server"></i></div><h3 data-i18n="s1.title">Data Engineering</h3><p data-i18n="s1.desc">Architecture et conception de pipelines de données robustes et scalables. ETL/ELT, Data Warehousing, orchestration Airflow, Big Data.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="ti-bar-chart"></i></div><h3 data-i18n="s2.title">Data Science</h3><p data-i18n="s2.desc">Modèles prédictifs, machine learning avancé et deep learning. De la conception à la mise en production avec Python, Scikit-learn, TensorFlow.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="ti-pie-chart"></i></div><h3 data-i18n="s3.title">Data Analytics</h3><p data-i18n="s3.desc">Insights métier actionnables, dashboards Power BI et Tableau, reporting automatisé. Transformez vos KPIs en décisions.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="ti-briefcase"></i></div><h3 data-i18n="s4.title">Chef de Projet IA</h3><p data-i18n="s4.desc">Pilotage de projets IA end-to-end, transformation digitale, management d'équipes techniques. Du POC à la production.</p></div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ SKILLS ══ -->
+  <section id="skills" class="section">
+    <div class="reveal">
+      <div class="section-label" data-i18n="skills.label">Pourquoi moi</div>
+      <h2 class="section-title" data-i18n="skills.title">Mes Forces <em>Techniques</em></h2>
+      <p class="section-desc" data-i18n="skills.desc">Réactivité, maîtrise des technologies data les plus actuelles, et une passion pour l'excellence technique.</p>
+    </div>
+    <div class="skills-wrapper reveal">
+      <div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Python (Pandas · NumPy · Scikit-learn)</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">SQL · PostgreSQL · MySQL</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Power BI · Tableau</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+      </div>
+      <div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Machine Learning · Deep Learning</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Apache Spark · Hadoop · Airflow</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name" data-i18n="skill.pm">Management de Projet · Agile</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+      </div>
+    </div>
+    <div class="tech-cloud reveal">
+      <h4 data-i18n="tech.title">Stack complète</h4>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">AWS S3/EC2/RDS</span><span class="tech-tag">GCP</span><span class="tech-tag">Azure</span><span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes</span><span class="tech-tag">Airflow</span><span class="tech-tag">Spark</span><span class="tech-tag">Hadoop</span><span class="tech-tag">Power BI</span><span class="tech-tag">Tableau</span><span class="tech-tag">Git</span><span class="tech-tag">ETL/ELT</span><span class="tech-tag">Data Warehousing</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Big Data</span>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="portfolio" class="section" style="padding-bottom:6rem;">
+    <div class="reveal">
+      <div class="section-label" data-i18n="projects.label">Réalisations</div>
+      <h2 class="section-title" data-i18n="projects.title">Mes <em>Projets</em></h2>
+      <p class="section-desc" data-i18n="projects.desc">Projets de data engineering, machine learning et visualisation disponibles sur GitHub.</p>
+    </div>
+    <div class="projects-grid" id="portfolio-repos" style="margin-top:3rem;">
+      <div class="project-skeleton"></div><div class="project-skeleton"></div><div class="project-skeleton"></div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" class="section">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;" data-i18n="contact.label">Travaillons ensemble</div>
+      <h2 class="section-title" data-i18n="contact.title">Parlons de votre<br><em>Projet Data</em></h2>
+      <p class="section-desc" style="margin:0 auto;" data-i18n="contact.desc">Un problème de données à résoudre ? Un pipeline à optimiser ? Une stratégie IA à mettre en place ?</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <div class="contact-info-list">
+          <div class="contact-info-item"><div class="info-icon"><i class="ti-location-pin"></i></div><div class="info-text"><h5 data-i18n="contact.loc">Localisation</h5><p>95310, Saint-Ouen l'Aumône, France</p><p style="font-size:.82rem;margin-top:.3rem;color:var(--text-muted)" data-i18n="contact.remote">Disponible en télétravail ou sur site</p></div></div>
+          <div class="contact-info-item"><div class="info-icon"><i class="ti-mobile"></i></div><div class="info-text"><h5 data-i18n="contact.phone">Téléphone</h5><a href="tel:+33784782018">+33 7 84 78 20 18</a></div></div>
+          <div class="contact-info-item"><div class="info-icon"><i class="ti-email"></i></div><div class="info-text"><h5>Email</h5><a href="mailto:destechanelle@yahoo.com">destechanelle@yahoo.com</a></div></div>
+          <div class="contact-info-item"><div class="info-icon"><i class="ti-time"></i></div><div class="info-text"><h5 data-i18n="contact.avail">Disponibilité</h5><p data-i18n="contact.hours">Lundi – Vendredi : 9h–18h</p><p style="font-size:.82rem;margin-top:.3rem;color:var(--text-muted)" data-i18n="contact.24">Disponible 24/7 pour les urgences</p></div></div>
+        </div>
+        <div class="availability-box">
+          <p><span class="avail-dot"></span><strong style="color:var(--text-main);" data-i18n="avail.title">Ouverte aux opportunités</strong></p>
+          <p style="margin-top:.5rem;" data-i18n="avail.types">Freelance · CDI · CDD · Consulting</p>
+        </div>
+      </div>
+      <div class="contact-cta-box">
+        <h3 data-i18n="cta.title">Démarrons un<br><em>projet ensemble</em></h3>
+        <p data-i18n="cta.desc">Je transforme vos enjeux data en solutions concrètes et mesurables.</p>
+        <a href="mailto:destechanelle@yahoo.com" class="btn-primary" style="margin:0 auto;display:inline-flex;">
+          <i class="ti-email"></i> <span data-i18n="cta.btn">Écrire un message</span>
+        </a>
+        <div class="contact-socials">
+          <a class="social-link" href="https://www.linkedin.com/in/stella-chanelle-detio-ai" target="_blank"><i class="ti-linkedin"></i></a>
+          <a class="social-link" href="https://github.com/Detio1" target="_blank"><i class="ti-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>© <script>document.write(new Date().getFullYear())</script>
+      <a href="https://www.linkedin.com/in/stella-chanelle-detio-ai" target="_blank">Stella DETIO</a>.
+      <span data-i18n="footer.rights">Tous droits réservés.</span>
+    </p>
+    <p style="font-size:.78rem;">Data Engineer · Data Scientist · IA</p>
+  </footer>
+
+  <script>
+  /* ══════════════════════════════════════════
+     DICTIONARY FR / EN
+  ══════════════════════════════════════════ */
+  const DICT = {
+    fr:{
+      "nav.about":"À propos","nav.services":"Services","nav.skills":"Compétences","nav.projects":"Projets","nav.hire":"M'engager",
+      "hero.badge":"Disponible pour de nouvelles missions","hero.greeting":"Bonjour, je suis","hero.role4":"Chef de Projet IA",
+      "hero.desc":"Je transforme vos données en décisions stratégiques — de l'architecture pipeline à l'implémentation de modèles IA, avec créativité technique et vision business.",
+      "hero.cta2":"Télécharger CV",
+      "stat.exp":"ans d'expérience","stat.projects":"Projets terminés","stat.clients":"Clients satisfaits",
+      "about.label":"Mon histoire","about.title":"Transformer la donnée<br><em>en avantage stratégique</em>","about.tag":"Experte Data · Chef de Projet IA",
+      "about.p1":"Je ne me contente pas d'exécuter les missions, je conçois des solutions qui font décoller votre business. Avec 3 années d'expérience en ingénierie des données, science des données, analyse des données et management de projet IA, j'allie créativité technique et vision stratégique.",
+      "about.p2":"Mon objectif est simple : transformer vos idées complexes en résultats concrets et mesurables. Obsédée par la qualité et la satisfaction client, je suis prête à devenir votre partenaire de croissance dans vos projets data.",
+      "services.label":"Ce que je propose","services.title":"Mes <em>Services</em>","services.desc":"Solutions data complètes, du conseil stratégique à l'implémentation technique, pour transformer vos données en avantage compétitif.",
+      "s1.title":"Data Engineering","s1.desc":"Architecture et conception de pipelines de données robustes et scalables. ETL/ELT, Data Warehousing, orchestration Airflow, Big Data.",
+      "s2.title":"Data Science","s2.desc":"Modèles prédictifs, machine learning avancé et deep learning. De la conception à la mise en production avec Python, Scikit-learn, TensorFlow.",
+      "s3.title":"Data Analytics","s3.desc":"Insights métier actionnables, dashboards Power BI et Tableau, reporting automatisé. Transformez vos KPIs en décisions.",
+      "s4.title":"Chef de Projet IA","s4.desc":"Pilotage de projets IA end-to-end, transformation digitale, management d'équipes techniques. Du POC à la production.",
+      "skills.label":"Pourquoi moi","skills.title":"Mes Forces <em>Techniques</em>","skills.desc":"Réactivité, maîtrise des technologies data les plus actuelles, et une passion pour l'excellence technique.",
+      "skill.pm":"Management de Projet · Agile","tech.title":"Stack complète",
+      "projects.label":"Réalisations","projects.title":"Mes <em>Projets</em>","projects.desc":"Projets de data engineering, machine learning et visualisation disponibles sur GitHub.",
+      "project.fallback":"Un projet data passionnant — consultez le code sur GitHub.","project.see":"Voir le code",
+      "contact.label":"Travaillons ensemble","contact.title":"Parlons de votre<br><em>Projet Data</em>","contact.desc":"Un problème de données à résoudre ? Un pipeline à optimiser ? Une stratégie IA à mettre en place ?",
+      "contact.loc":"Localisation","contact.remote":"Disponible en télétravail ou sur site","contact.phone":"Téléphone",
+      "contact.avail":"Disponibilité","contact.hours":"Lundi – Vendredi : 9h–18h","contact.24":"Disponible 24/7 pour les urgences",
+      "avail.title":"Ouverte aux opportunités","avail.types":"Freelance · CDI · CDD · Consulting",
+      "cta.title":"Démarrons un<br><em>projet ensemble</em>","cta.desc":"Je transforme vos enjeux data en solutions concrètes et mesurables. Contactez-moi pour discuter de votre projet.","cta.btn":"Écrire un message",
+      "footer.rights":"Tous droits réservés."
+    },
+    en:{
+      "nav.about":"About","nav.services":"Services","nav.skills":"Skills","nav.projects":"Projects","nav.hire":"Hire Me",
+      "hero.badge":"Available for new opportunities","hero.greeting":"Hello, I am","hero.role4":"AI Project Manager",
+      "hero.desc":"I turn your data into strategic decisions — from pipeline architecture to AI model deployment, with technical creativity and business vision.",
+      "hero.cta2":"Download CV",
+      "stat.exp":"years experience","stat.projects":"Projects done","stat.clients":"Happy clients",
+      "about.label":"My story","about.title":"Turning data into<br><em>strategic advantage</em>","about.tag":"Data Expert · AI Project Manager",
+      "about.p1":"I don't just execute tasks — I design solutions that propel your business forward. With 3 years of experience in data engineering, data science, data analysis, and AI project management, I combine technical creativity with strategic vision.",
+      "about.p2":"My goal is simple: transform your complex ideas into concrete, measurable results. Obsessed with quality and client satisfaction, I'm ready to become your growth partner for data projects.",
+      "services.label":"What I offer","services.title":"My <em>Services</em>","services.desc":"End-to-end data solutions, from strategic consulting to technical implementation, to turn your data into a competitive advantage.",
+      "s1.title":"Data Engineering","s1.desc":"Architecture and design of robust, scalable data pipelines. ETL/ELT, Data Warehousing, Airflow orchestration, Big Data.",
+      "s2.title":"Data Science","s2.desc":"Predictive models, advanced machine learning and deep learning. From design to production using Python, Scikit-learn, TensorFlow.",
+      "s3.title":"Data Analytics","s3.desc":"Actionable business insights, Power BI & Tableau dashboards, automated reporting. Turn your KPIs into decisions.",
+      "s4.title":"AI Project Manager","s4.desc":"End-to-end AI project management, digital transformation, technical team leadership. From POC to production.",
+      "skills.label":"Why choose me","skills.title":"My Technical <em>Strengths</em>","skills.desc":"Responsiveness, mastery of the latest data technologies, and a passion for technical excellence.",
+      "skill.pm":"Project Management · Agile","tech.title":"Full stack",
+      "projects.label":"Portfolio","projects.title":"My <em>Projects</em>","projects.desc":"Data engineering, machine learning and visualisation projects available on GitHub.",
+      "project.fallback":"An exciting data project — check out the code on GitHub.","project.see":"View code",
+      "contact.label":"Let's work together","contact.title":"Let's talk about your<br><em>Data Project</em>","contact.desc":"A data problem to solve? A pipeline to optimise? An AI strategy to build?",
+      "contact.loc":"Location","contact.remote":"Available remote or on-site","contact.phone":"Phone",
+      "contact.avail":"Availability","contact.hours":"Monday – Friday: 9am–6pm","contact.24":"Available 24/7 for emergencies",
+      "avail.title":"Open to opportunities","avail.types":"Freelance · Full-time · Contract · Consulting",
+      "cta.title":"Let's start a<br><em>project together</em>","cta.desc":"I turn your data challenges into concrete, measurable solutions. Contact me to discuss your project.","cta.btn":"Send a message",
+      "footer.rights":"All rights reserved."
+    }
+  };
+
+  let currentLang  = localStorage.getItem('sdLang')  || 'fr';
+  let currentTheme = localStorage.getItem('sdTheme') || 'dark';
+
+  /* ── THEME ── */
+  function applyTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('sdTheme', theme);
+  }
+  document.getElementById('themeBtn').addEventListener('click', () =>
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark')
+  );
+
+  /* ── LANGUAGE ── */
+  function t(k){ return (DICT[currentLang]||{})[k] || (DICT.fr||{})[k] || k; }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+    localStorage.setItem('sdLang', lang);
+    document.getElementById('btnFR').classList.toggle('active', lang==='fr');
+    document.getElementById('btnEN').classList.toggle('active', lang==='en');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.innerHTML = t(el.getAttribute('data-i18n'));
+    });
+    if (window._repos) renderRepos(window._repos);
+  }
+  document.getElementById('btnFR').addEventListener('click', () => applyLang('fr'));
+  document.getElementById('btnEN').addEventListener('click', () => applyLang('en'));
+
+  // Init
+  applyTheme(currentTheme);
+  applyLang(currentLang);
+
+  /* ── CURSOR ── */
+  const cur=document.getElementById('cursor'),curF=document.getElementById('cursor-follow');
+  let mx=0,my=0,fx=0,fy=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
+  (function follow(){ fx+=(mx-fx)*.14;fy+=(my-fy)*.14;curF.style.left=fx+'px';curF.style.top=fy+'px';requestAnimationFrame(follow); })();
+  document.querySelectorAll('a,button,.service-card,.project-card,.tech-tag').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.width='18px';cur.style.height='18px';curF.style.width='50px';curF.style.height='50px'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.width='10px';cur.style.height='10px';curF.style.width='32px';curF.style.height='32px'; });
+  });
+
+  /* ── NAV SCROLL ── */
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+
+  /* ── PARTICLES ── */
+  const cv=document.getElementById('particles-canvas'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){ W=cv.width=window.innerWidth;H=cv.height=window.innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  class P{ constructor(){this.r2();} r2(){ this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.r=Math.random()*1.2+.3;this.a=Math.random()*.4+.1; } up(){ this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.r2(); } dr(){ ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(201,162,83,${this.a})`;ctx.fill(); } }
+  for(let i=0;i<80;i++) pts.push(new P());
+  (function animP(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.up();p.dr();});
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){ const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.strokeStyle=`rgba(201,162,83,${(1-d/120)*.06})`;ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();} }
+    requestAnimationFrame(animP);
+  })();
+
+  /* ── SCROLL REVEAL + SKILLS + COUNTERS ── */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      setTimeout(()=>e.target.classList.add('visible'),80);
+      e.target.querySelectorAll('.skill-fill').forEach(b=>b.style.width=b.dataset.width+'%');
+      e.target.querySelectorAll('[data-count]').forEach(el=>{
+        const tgt=+el.dataset.count;let c=0;const inc=tgt/40;
+        const tmr=setInterval(()=>{ c=Math.min(c+inc,tgt);el.textContent=Math.round(c)+(tgt<=10?'+':'');if(c>=tgt)clearInterval(tmr); },30);
+      });
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+  /* ── GITHUB REPOS ── */
+  const LC={'Python':'#3776ab','JavaScript':'#f0db4f','TypeScript':'#3178c6','Jupyter Notebook':'#da5b0b','R':'#198ce7','SQL':'#e38c00','Shell':'#89e051'};
+  function renderRepos(repos){
+    const cont=document.getElementById('portfolio-repos');
+    cont.innerHTML='';
+    if(!repos.length){ cont.innerHTML=`<p style="color:var(--text-muted);font-size:.9rem;">${currentLang==='fr'?'Aucun projet trouvé.':'No projects found.'}</p>`; return; }
+    repos.forEach((repo,i)=>{
+      const lang=repo.language||'N/A', color=LC[lang]||'#8a8b96';
+      const card=document.createElement('div');
+      card.className='project-card reveal'; card.style.transitionDelay=(i*.07)+'s';
+      card.innerHTML=`<div class="project-lang"><span class="lang-dot" style="background:${color}"></span>${lang}</div><h3>${repo.name.replace(/-/g,' ')}</h3><p>${repo.description||t('project.fallback')}</p><div class="project-meta"><div class="project-stats"><span>★ ${repo.stargazers_count}</span><span>⑂ ${repo.forks_count}</span></div><a class="project-link" href="${repo.html_url}" target="_blank">${t('project.see')} <i class="ti-arrow-right"></i></a></div>`;
+      cont.appendChild(card); obs.observe(card);
+    });
+  }
+  fetch('https://api.github.com/users/Detio1/repos?per_page=100')
+    .then(r=>r.json())
+    .then(repos=>{ window._repos=repos.filter(r=>!r.fork&&r.size>50&&r.language!==null&&!r.archived); renderRepos(window._repos); })
+    .catch(()=>{ document.getElementById('portfolio-repos').innerHTML=`<p style="color:var(--text-muted);font-size:.88rem;grid-column:1/-1">${currentLang==='fr'?'Impossible de charger les projets.':'Could not load projects.'} <a href="https://github.com/Detio1" target="_blank" style="color:var(--gold)">GitHub →</a></p>`; });
+  </script>
+</body>
+</html>

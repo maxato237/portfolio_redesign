@@ -1,0 +1,7 @@
+{
+  "workbench.colorCustomizations": {
+    "statusBar.noFolderBackground": "#5A0C76",
+    "statusBar.noFolderForeground": "#FDF9FE"
+  },
+  "liveServer.settings.port": 5501
+}
